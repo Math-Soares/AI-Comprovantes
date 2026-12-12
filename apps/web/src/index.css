@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Inter", ui-sans-system, system-ui, sans-serif;
+  --color-night: #070b12;
+  --color-panel: #0c1220;
+  --color-panel2: #101828;
+  --color-line: rgba(148, 163, 184, 0.14);
+  --color-pix: #2dd4bf;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-night text-zinc-100 antialiased;
+    font-family: var(--font-sans);
+    background-image: radial-gradient(
+        900px 500px at 85% -10%,
+        rgba(45, 212, 191, 0.08),
+        transparent 60%
+      ), radial-gradient(700px 420px at -10% 110%, rgba(56, 189, 248, 0.06), transparent 60%);
+    min-height: 100vh;
+  }
+  ::selection {
+    background: rgba(45, 212, 191, 0.35);
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease both;
+}
+.animate-modal-in {
+  animation: modalIn 0.22s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+.animate-drawer-in {
+  animation: drawerIn 0.28s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+.animate-toast-in {
+  animation: toastIn 0.22s ease both;
+}
+.animate-rise-in {
+  animation: riseIn 0.35s ease both;
+}
